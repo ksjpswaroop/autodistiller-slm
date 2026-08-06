@@ -4,7 +4,8 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Status](https://img.shields.io/badge/status-planning-blue)]()
+[![CI/CD](https://github.com/ksjpswaroop/autodistiller-slm/actions/workflows/ci.yml/badge.svg)](https://github.com/ksjpswaroop/autodistiller-slm/actions)
+[![Status](https://img.shields.io/badge/status-development-green)]()
 
 ---
 
@@ -13,6 +14,78 @@
 AutoDistiller-SLM democratizes access to specialized AI by enabling developers, researchers, and enterprises to create production-ready domain-specific small language models (SLMs) through an intuitive GUI—no deep ML expertise required.
 
 **Key Value Proposition:** Go from domain documents to deployable SLM (0.5B-8B parameters) in hours, not weeks.
+
+---
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/ksjpswaroop/autodistiller-slm.git
+cd autodistiller-slm
+
+# Install dependencies
+pip install -e ".[dev]"
+
+# Install Unsloth for 2x speedup (recommended)
+pip install "unsloth[latest]"
+```
+
+### Basic Usage
+
+Run knowledge distillation with default settings:
+
+```bash
+python examples/distill_example.py \
+  --teacher-model Qwen/Qwen3-32B \
+  --student-model Qwen/Qwen2.5-1.5B \
+  --dataset tatsu-lab/alpaca \
+  --output-dir ./output
+```
+
+For more examples and advanced usage, see [examples/README.md](./examples/README.md).
+
+---
+
+## 🗂️ Repository Structure
+
+```
+autodistiller-slm/
+├── docs/                    # Documentation
+│   ├── ANALYSIS_REPORT.md
+│   ├── IMPLEMENTATION_PLAN.md
+│   ├── PRD.md
+│   └── README.md
+├── src/autodistiller/       # Core Python package
+│   ├── __init__.py
+│   ├── models/              # Model wrappers (teacher, student)
+│   │   ├── __init__.py
+│   │   └── model_loader.py
+│   ├── distillation/        # Knowledge distillation engine
+│   │   ├── __init__.py
+│   │   └── engine.py
+│   ├── unsloth_wrapper/     # Unsloth optimization
+│   │   ├── __init__.py
+│   │   └── optimizer.py
+│   └── data/                # Dataset handling
+│       ├── __init__.py
+│       └── dataloader.py
+├── examples/                # Example scripts
+│   ├── README.md
+│   └── distill_example.py
+├── tests/                   # Test suite
+│   ├── __init__.py
+│   ├── conftest.py
+│   └── test_*.py
+├── .github/workflows/       # CI/CD pipelines
+│   └── ci.yml
+├── pyproject.toml           # Project configuration
+├── setup.cfg                # Package configuration
+├── .pre-commit-config.yaml  # Pre-commit hooks
+└── README.md                # This file
+```
 
 ---
 
@@ -136,15 +209,41 @@ This repository contains comprehensive planning and requirements documentation f
 
 ## 📋 Next Steps
 
+### Current Status (Phase 0 - Foundation)
+
+- ✅ Repository structure initialized
+- ✅ Core package scaffolding created
+- ✅ CI/CD pipeline configured and active
+- ✅ Pre-commit hooks set up
+- ✅ Example scripts documented
+- ⏳ Cloud GPU provisioning (pending)
+- ⏳ Hugging Face organization setup (pending)
+- ⏳ Teacher API configuration (pending)
+
+### For Developers
+
+1. **Get Started:**
+   ```bash
+   git clone https://github.com/ksjpswaroop/autodistiller-slm.git
+   cd autodistiller-slm
+   pip install -e ".[dev]"
+   pre-commit install
+   ```
+
+2. **Run Tests:**
+   ```bash
+   pytest tests/ -v
+   ```
+
+3. **Try Examples:**
+   ```bash
+   python examples/distill_example.py --help
+   ```
+
 ### For Stakeholders
 1. Review [ANALYSIS_REPORT.md](./ANALYSIS_REPORT.md) for market and technical feasibility
 2. Review budget and timeline in [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)
-3. Approve go/no-go decision for Phase 0
-
-### For Development Team
-1. Set up development environment (Phase 0.2)
-2. Initialize repository structure (Phase 0.1)
-3. Begin core data pipeline implementation (Phase 1)
+3. Track progress via GitHub Issues and CI/CD status
 
 ### For Beta Testers
 - Contact: [TBD]
@@ -208,5 +307,6 @@ autodistiller-slm/
 ---
 
 **Last Updated:** 2026-08-06
-**Version:** 1.0 (Planning Complete)
-**Status:** Ready for Phase 0 Implementation
+**Version:** 0.1.0 (Phase 0 - Foundation)
+**Status:** Active Development
+**Repository:** [github.com/ksjpswaroop/autodistiller-slm](https://github.com/ksjpswaroop/autodistiller-slm)
